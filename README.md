@@ -1,6 +1,6 @@
 <img src="img/ect-logo.png" height="60" alt="ECT"/>  <img src="img/ufrn-logo-good.png" height="60" alt="UFRN"/>
 
-# pure-slides
+# beamer slides
 
 Template Beamer para slides aleatórios, criado para o PPgEA / ECT / UFRN.
 
