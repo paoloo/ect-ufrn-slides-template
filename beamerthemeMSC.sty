@@ -1,0 +1,114 @@
+% beamerthemeMSC.sty — MSC / ECT / UFRN Beamer Theme
+% paolo oliveira -- ppgea/ect/ufrn -- 2026
+%
+% Primary accent: mscRed (#6e1527), from msc/site/site.css --clr-btn.
+%
+% Usage:  \usetheme{MSC}
+%
+% Options:
+%   showlogo      — show UFRN logo on every content slide (top-right)
+%   nosectionpage — suppress automatic section-divider slides
+%
+% Commands (same API as UU template):
+%   \standoutframe{Text}             — dark-red emphasis slide
+%   \thankframe{Title}{Contact}      — closing slide with logos
+%   \sectionframe{Title}             — manual section-divider slide
+%   \venue{Conference, City}         — enable conference title layout
+%   \multiauthor / \singleauthor     — switch title-page layout
+%   \addinstitute{n}{Name}           — numbered affiliations (multi-author)
+%   \clearinstitutes                 — reset affiliation list
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerthemeMSC}[2026/05/09 MSC/ECT/UFRN Beamer Theme]
+
+% -- Options -----------------------------------------------------------
+\newif\if@MSCnosection\@MSCnosectionfalse
+\newif\if@MSCshowlogo\@MSCshowlogofalse
+
+\DeclareOption{nosectionpage}{\@MSCnosectiontrue}
+\DeclareOption{showlogo}{\@MSCshowlogotrue}
+\ProcessOptions\relax
+
+% -- Sub-themes --------------------------------------------------------
+\usecolortheme{MSC}
+\useinnertheme{MSC}
+\useoutertheme{MSC}
+
+% -- Logo paths --------------------------------------------------------
+% \@msclogopath    — UFRN logo (small per-slide logo, thank frame)
+% \@msclogoectpath — ECT  logo (title page, thank frame)
+% Override these with \renewcommand before \begin{document} if needed.
+\renewcommand{\@msclogopath}{img/ufrn-logo-good}
+\renewcommand{\@msclogoectpath}{img/ect-logo}
+
+% -- Code listings -----------------------------------------------------
+\RequirePackage{listings}
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\bfseries\color{mscRed},
+  stringstyle=\color{UUgreen},
+  commentstyle=\itshape\color{UUdarkgray},
+  numberstyle=\tiny\color{UUdarkgray},
+  backgroundcolor=\color{UUlightgray},
+  frame=none,
+  numbers=left,
+  numbersep=8pt,
+  breaklines=true,
+  showstringspaces=false,
+  tabsize=2,
+  xleftmargin=1.5em,
+}
+
+% -- Bibliography ------------------------------------------------------
+\usepackage[
+  backend=biber,
+  style=numeric,
+  sorting=none
+]{biblatex}
+% \addbibresource is intentionally left to the main .tex file.
+
+% -- Font setup --------------------------------------------------------
+\usepackage[T1]{fontenc}
+
+\IfFileExists{merriweather.sty}{%
+  \usepackage{merriweather}%
+}{%
+  \usepackage{palatino}%
+}
+\IfFileExists{opensans.sty}{%
+  \usepackage[default]{opensans}%
+}{}
+
+\usefonttheme{professionalfonts}
+\setbeamerfont{title}{family=\rmfamily, series=\bfseries, size=\LARGE}
+\setbeamerfont{subtitle}{family=\sffamily, size=\normalsize}
+\setbeamerfont{frametitle}{family=\rmfamily, series=\bfseries, size=\large}
+\setbeamerfont{author}{family=\sffamily, size=\normalsize}
+\setbeamerfont{institute}{family=\sffamily, size=\small}
+\setbeamerfont{date}{family=\sffamily, size=\small}
+\setbeamerfont{block title}{family=\sffamily, series=\bfseries, size=\normalsize}
+\setbeamerfont{caption}{size=\footnotesize}
+\setbeamerfont{footnote}{size=\tiny}
+
+% -- Numbered captions -------------------------------------------------
+\setbeamertemplate{caption}[numbered]
+
+% -- Bibliography font sizes -------------------------------------------
+\setbeamerfont{bibliography item}{size=\small}
+\setbeamerfont{bibliography entry author}{size=\small}
+\setbeamerfont{bibliography entry title}{size=\small}
+\setbeamerfont{bibliography entry location}{size=\small}
+\setbeamerfont{bibliography entry note}{size=\small}
+
+% -- Navigation symbols off --------------------------------------------
+\setbeamertemplate{navigation symbols}{}
+
+% -- Hyperref colors ---------------------------------------------------
+\hypersetup{
+  colorlinks=true,
+  linkcolor=mscRed,
+  urlcolor=mscRedAccent,
+  citecolor=mscRed,
+}
+
+\endinput

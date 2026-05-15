@@ -1,0 +1,25 @@
+# Build output
+build/
+
+# macOS
+.DS_Store
+
+# LaTeX auxiliary files (if generated outside build/)
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.nav
+*.out
+*.run.xml
+*.snm
+*.synctex.gz
+*.toc
+*.vrb
+
+# Editor
+*.swp
+.vscode/

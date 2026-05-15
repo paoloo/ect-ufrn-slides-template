@@ -1,0 +1,66 @@
+% paolo oliveira -- ppgea/ect/ufrn -- 2026
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamercolorthemeMSC}[2026/05/09 paoloo Beamer Color Theme]
+\RequirePackage{xcolor}
+
+% -- UU base colors (kept — used in demo content and diagrams) --------
+\definecolor{UUred}{HTML}{C00A35}
+\definecolor{UUblack}{HTML}{000000}
+\definecolor{UUwhite}{HTML}{FFFFFF}
+\definecolor{UUcream}{HTML}{FFE6AB}
+\definecolor{UUorange}{HTML}{F3965E}
+\definecolor{UUburgundy}{HTML}{AA1555}
+\definecolor{UUbrown}{HTML}{6E3B23}
+\definecolor{UUgreen}{HTML}{24A793}
+\definecolor{UUblue}{HTML}{5287C6}
+\definecolor{UUdarkblue}{HTML}{001240}
+\definecolor{UUpurple}{HTML}{5B2182}
+\definecolor{UUlightgray}{HTML}{F5F5F3}
+\definecolor{UUmidgray}{HTML}{D9D9D9}
+\definecolor{UUdarkgray}{HTML}{5A5A5A}
+
+% -- MSC brand colors (from msc/site/site.css) --------------------
+\definecolor{mscRed}{HTML}{6e1527}       % --clr-btn  (primary accent)
+\definecolor{mscRedAccent}{HTML}{8c1f35}  % --clr-btn-hover
+\definecolor{mscNearBlack}{HTML}{0b0003}  % --clr-bg
+\definecolor{mscOffWhite}{HTML}{f2f2f2}   % --clr-text
+
+% -- Color assignments -------------------------------------------------
+% mscRed replaces UUyellow as the primary accent throughout.
+% Text ON mscRed backgrounds must be white (UUwhite / mscOffWhite).
+
+\setbeamercolor{structure}{fg=mscRed}
+\setbeamercolor{title}{fg=UUblack}
+\setbeamercolor{subtitle}{fg=UUdarkgray}
+\setbeamercolor{author}{fg=UUdarkblue}
+\setbeamercolor{institute}{fg=UUdarkgray}
+\setbeamercolor{date}{fg=UUdarkgray}
+\setbeamercolor{frametitle}{fg=UUblack,bg=UUwhite}
+\setbeamercolor{framesubtitle}{fg=UUdarkgray}
+\setbeamercolor{normal text}{fg=UUblack,bg=UUwhite}
+\setbeamercolor{alerted text}{fg=mscRed}
+\setbeamercolor{example text}{fg=UUgreen}
+\setbeamercolor{block title}{fg=UUwhite,bg=mscRed}
+\setbeamercolor{block body}{fg=UUblack,bg=UUlightgray}
+\setbeamercolor{block title alerted}{fg=UUwhite,bg=mscRedAccent}
+\setbeamercolor{block body alerted}{fg=UUblack,bg=UUlightgray}
+\setbeamercolor{block title example}{fg=UUwhite,bg=UUgreen}
+\setbeamercolor{block body example}{fg=UUblack,bg=UUlightgray}
+\setbeamercolor{item}{fg=mscRed}
+\setbeamercolor{subitem}{fg=mscRedAccent}
+\setbeamercolor{subsubitem}{fg=UUbrown}
+\setbeamercolor{item projected}{fg=UUwhite,bg=mscRed}
+\setbeamercolor{footline}{fg=UUdarkgray,bg=UUwhite}
+\setbeamercolor{headline}{fg=mscRed,bg=UUwhite}
+\setbeamercolor{section in toc}{fg=mscRed}
+\setbeamercolor{subsection in toc}{fg=UUdarkgray}
+\setbeamercolor{section number projected}{fg=UUwhite,bg=mscRed}
+\setbeamercolor{caption name}{fg=mscRed}
+\setbeamercolor{caption}{fg=UUdarkgray}
+\setbeamercolor{bibliography item}{fg=UUdarkgray,bg=UUwhite}
+\setbeamercolor{bibliography entry author}{fg=mscRed}
+\setbeamercolor{bibliography entry title}{fg=UUblack}
+\setbeamercolor{bibliography entry location}{fg=UUdarkgray}
+\setbeamercolor{bibliography entry note}{fg=UUdarkgray}
+\endinput

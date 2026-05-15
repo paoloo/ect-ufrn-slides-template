@@ -1,0 +1,415 @@
+% slides.tex — Template de Defesa de Dissertação de Mestrado
+% PPgEA / ECT / UFRN
+%
+% INSTRUÇÕES:
+%   1. Preencha os metadados abaixo (\title, \author, \institute, \date).
+%   2. Substitua o conteúdo fictício de cada slide pelo seu.
+%   3. Adicione sua bibliografia em references.bib.
+%
+% Mapa dos slides:
+%   1  — Capa              (\titlepage — automático)
+%   2  — Roteiro           (enumerate em 2 colunas)
+%   3  — Motivação         (2 colunas: block + alertblock)
+%   4  — Problema          (3 blocks empilhados)
+%   5  — Objetivos         (2 colunas: texto + enumerate)
+%   6  — Estado da Arte    (2 colunas: itemize + alertblock + citação)
+%   7  — Metodologia       (diagrama TikZ + 2 colunas)
+%   8  — Experimentos      (2 colunas: description com \textcolor)
+%   9  — Métricas          (3 blocks em colunas + procedimento)
+%  10  — Resultados        (2 colunas: itemize + alertblock)
+%  11  — Cronograma        (Gantt em TikZ — ajuste meses e atividades)
+%  12  — Contribuições     (2 colunas: block + alertblock)
+%  13  — Encerramento      (\thankframe — automático)
+
+\documentclass[aspectratio=169]{beamer}
+\usetheme[nosectionpage, showlogo]{MSC}
+
+\usepackage{booktabs}
+\usepackage{array}
+\addbibresource{references.bib}
+
+\title[Título Curto]{%
+  Título Completo da Dissertação:}
+\subtitle{Subtítulo Opcional da Pesquisa}
+\author[P.\,Oliveira]{%
+  Paolo Oliveira\\[4pt]
+  {\small Orientador: Prof.\,Dr.\,Nome do Orientador}}
+\institute{PPgEA --- Escola de Ciências e Tecnologia, UFRN}
+\date{Natal, 20XX}
+
+\begin{document}
+
+% ============================================================  1  CAPA
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+% ============================================================  2  ROTEIRO
+\begin{frame}[shrink=20]{Roteiro}
+  \small
+  \begin{columns}[T]
+    \begin{column}{0.46\textwidth}
+      \begin{enumerate}
+        \item Motivação e Contexto
+        \item Problema de Pesquisa
+        \item Objetivos
+        \item Estado da Arte
+        \item Metodologia
+        \item Experimentos
+      \end{enumerate}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \begin{enumerate}
+        \setcounter{enumi}{6}
+        \item Métricas de Avaliação
+        \item Resultados Esperados
+        \item Cronograma
+        \item Contribuições
+      \end{enumerate}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================================================  3  MOTIVAÇÃO
+% Layout: 2 colunas — block à esquerda, alertblock à direita
+\begin{frame}{Motivação: Título da Motivação}
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      \begin{block}{Contexto Relevante}
+        \small
+        \begin{itemize}
+          \item Primeiro ponto de contexto do problema
+          \item Segundo ponto relevante para a área
+          \item Terceiro dado ou fato motivador
+          \item Quarto elemento de contexto
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \begin{alertblock}{Por que este problema importa?}
+        \small
+        \begin{itemize}
+          \item Lacuna ou limitação identificada
+          \item Impacto prático não resolvido
+          \item Ausência de solução adequada
+          \item Escopo do trabalho justificado
+        \end{itemize}
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================================================  4  PROBLEMA
+% Layout: 3 blocks empilhados (uma lacuna por block)
+\begin{frame}{Problema de Pesquisa}
+  \footnotesize
+  \begin{block}{Lacuna 1 — Primeira Dimensão do Problema}
+    Descrição da primeira lacuna identificada na literatura ou na prática.
+    Inclua referências a normas, trabalhos anteriores ou limitações conhecidas.
+  \end{block}
+  \vskip 2pt
+  \begin{block}{Lacuna 2 — Segunda Dimensão do Problema}
+    Descrição da segunda lacuna.
+    Relate por que soluções existentes são insuficientes neste aspecto.
+  \end{block}
+  \vskip 2pt
+  \begin{block}{Lacuna 3 — Terceira Dimensão do Problema}
+    Descrição da terceira lacuna.
+    Evidencie a relevância empírica e a necessidade de investigação.
+  \end{block}
+\end{frame}
+
+% ============================================================  5  OBJETIVOS
+% Layout: 2 colunas — texto corrido (geral) + enumerate (específicos)
+\begin{frame}[shrink=18]{Objetivos}
+  \footnotesize
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      \textbf{Geral:}\\[3pt]
+      Descreva o objetivo geral em uma ou duas frases.
+      Deve responder à pergunta de pesquisa principal e
+      estar alinhado com as lacunas identificadas.
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \textbf{Específicos:}
+      \begin{enumerate}\footnotesize
+        \item Primeiro objetivo específico
+        \item Segundo objetivo específico
+        \item Terceiro objetivo específico
+        \item Quarto objetivo específico
+        \item Quinto objetivo específico
+      \end{enumerate}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================================================  6  ESTADO DA ARTE
+% Layout: 2 colunas — itemize + alertblock + citação em itálico
+\begin{frame}[shrink=20]{Estado da Arte}
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      \small\textbf{O que existe na literatura:}
+      \begin{itemize}\small
+        \item Trabalho A: abordagem X (Autor, Ano)
+        \item Trabalho B: abordagem Y (Autor, Ano)
+        \item Trabalho C: abordagem Z (Autor, Ano)
+        \item Benchmark ou dataset de referência
+        \item Padrão ou norma relevante
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \begin{alertblock}{Lacunas Remanescentes}
+        \small
+        \begin{itemize}
+          \item Primeiro aspecto ainda em aberto
+          \item Segundo aspecto não coberto
+          \item Terceiro aspecto incipiente
+          \item Custo ou esforço não quantificado
+        \end{itemize}
+      \end{alertblock}
+      \vskip 4pt
+      \scriptsize\textit{``Citação representativa que sintetiza
+      o estado atual e justifica a pesquisa.''\\
+      --- Sobrenome et al., Ano}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================================================  7  METODOLOGIA
+% Layout: diagrama TikZ de 4 nós + 2 colunas de itemize
+% Adapte os rótulos dos nós e interfaces ao seu sistema.
+\begin{frame}{Metodologia / Plataforma Experimental}
+  \begin{center}
+  \begin{tikzpicture}[
+    box/.style={draw=mscRed, thick, rounded corners=2pt,
+      minimum height=1.4em, minimum width=1.9cm,
+      text centered, font=\sffamily\tiny, fill=mscRed!8},
+    sec/.style={draw=UUblue, thick, rounded corners=2pt,
+      minimum height=1.4em, minimum width=1.9cm,
+      text centered, font=\sffamily\tiny, fill=UUblue!8},
+    arr/.style={->, >=stealth, semithick},
+    node distance=0.3cm and 0.65cm
+  ]
+    \node[box] (a) {Componente A};
+    \node[box, right=of a] (b) {Componente B};
+    \node[box, right=of b] (c) {Componente C};
+    \node[box, right=of c] (d) {Componente D};
+    \draw[arr, mscRed]      (a) -- node[above,font=\tiny]{Interface 1} (b);
+    \draw[arr, mscRed, <->] (b) -- node[above,font=\tiny]{Interface 2} (c);
+    \draw[arr, mscRed, <->] (c) -- node[above,font=\tiny]{Interface 3} (d);
+    \node[sec, below=0.55cm of b] (e) {Módulo Auxiliar};
+    \draw[arr, UUblue, dashed] (e) -- node[right,font=\tiny,UUblue]{ligação} (b);
+    \node[font=\tiny\sffamily, mscRed!70, above=0.04cm of a] {Entrada};
+    \node[font=\tiny\sffamily, mscRed!70, above=0.04cm of d] {Saída};
+  \end{tikzpicture}
+  \end{center}
+  \vskip 2pt
+  \footnotesize
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      \textbf{Infraestrutura:}
+      \begin{itemize}\footnotesize
+        \item Descrição do hardware ou ambiente
+        \item Ferramentas e frameworks utilizados
+        \item Conjunto de dados ou corpus
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \textbf{Protocolo experimental:}
+      \begin{itemize}\footnotesize
+        \item Procedimento de coleta ou execução
+        \item Controle de variáveis
+        \item Critério de parada ou convergência
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================================================  8  EXPERIMENTOS
+% Layout: 2 colunas — description com rótulo colorido
+\begin{frame}{Cenários / Experimentos}
+  \footnotesize
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \begin{description}
+        \item[\textcolor{mscRed}{E1}] \textbf{Nome do experimento 1} ---
+          descrição breve e hipótese testada
+        \item[\textcolor{mscRed}{E2}] \textbf{Nome do experimento 2} ---
+          descrição breve e hipótese testada
+        \item[\textcolor{mscRed}{E3}] \textbf{Nome do experimento 3} ---
+          descrição breve e hipótese testada
+      \end{description}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \begin{description}
+        \item[\textcolor{mscRed}{E4}] \textbf{Nome do experimento 4} ---
+          descrição breve e hipótese testada
+        \item[\textcolor{mscRed}{E5}] \textbf{Nome do experimento 5} ---
+          descrição breve e hipótese testada
+        \item[\textcolor{mscRed}{E6}] \textbf{Nome do experimento 6} ---
+          descrição breve e hipótese testada
+      \end{description}
+    \end{column}
+  \end{columns}
+  \vskip 5pt
+  Perfis: \textbf{condição A} (descrição) e \textbf{condição B} (descrição).
+  Mínimo de \textbf{N repetições} por variante --- referência metodológica.
+\end{frame}
+
+% ============================================================  9  MÉTRICAS
+% Layout: 3 blocks em colunas iguais + 2 colunas de procedimento
+\begin{frame}{Métricas de Avaliação}
+  \begin{columns}[T]
+    \begin{column}{0.32\textwidth}
+      \begin{block}{Grupo de Métricas 1}
+        \small
+        \textbf{M1} Nome da métrica\\
+        \textbf{M2} Nome da métrica\\
+        \textbf{M3} Nome da métrica
+      \end{block}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \begin{block}{Grupo de Métricas 2}
+        \small
+        $\Delta x$ grandeza medida\\
+        $\%$ overhead relativo\\
+        $\Delta M$ uso de recurso
+      \end{block}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \begin{block}{Grupo de Métricas 3}
+        \small
+        $T_{op}$ tempo de operação\\
+        $W$ janela observada\\
+        (unidade de medida)
+      \end{block}
+    \end{column}
+  \end{columns}
+  \vskip 8pt
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \small\textbf{Procedimento (referência):}
+      \begin{enumerate}\small
+        \item Fase 1: estabelecimento de baseline
+        \item Fase 2: execução dos experimentos
+        \item Fase 3: avaliação e comparação
+      \end{enumerate}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \small
+      Resultados reportados como \textbf{distribuições}\\
+      (média, $\sigma$, P5--P95), não valores pontuais,\\
+      para comparabilidade entre trabalhos.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================================================ 10  RESULTADOS
+% Layout: 2 colunas — itemize + alertblock com metas quantitativas
+\begin{frame}[shrink=20]{Resultados Esperados}
+  \footnotesize
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \textbf{Por experimento:}
+      \begin{itemize}\footnotesize
+        \item \textbf{E1+E2:} resultado esperado e critério de sucesso
+        \item \textbf{E3:} resultado esperado e critério de sucesso
+        \item \textbf{E4:} resultado esperado e critério de sucesso
+        \item \textbf{E5:} resultado esperado e critério de sucesso
+        \item \textbf{E6:} overhead esperado dentro do limite aceitável
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \begin{alertblock}{Metas Quantitativas}
+        \footnotesize
+        $M_1 < \mathbf{limiar_1}$ (justificativa)\\
+        $M_2 < \mathbf{limiar_2}$ (justificativa)\\
+        Operação \textbf{sem} degradação de serviço
+      \end{alertblock}
+      \vskip 4pt
+      \textbf{Entregável:} artefato ou produto\\
+      reproduzível e documentado.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================================================ 11  CRONOGRAMA
+% Layout: Gantt em TikZ
+% Ajuste: número de meses (0,...,N-1), rótulos \m e atividades \foreach.
+\begin{frame}{Cronograma (N meses: Mês/Ano -- Mês/Ano)}
+  \vspace{-2pt}
+  \begin{center}
+  \begin{tikzpicture}[x=0.66cm, y=0.42cm]
+    \foreach \x in {0,...,13}
+      \draw[gray!15] (\x, 0.1) -- (\x, 9.9);
+    \foreach \x/\m in {
+      0/M1,  1/M2,  2/M3,  3/M4,  4/M5,  5/M6,
+      6/M7,  7/M8,  8/M9,  9/M10, 10/M11, 11/M12, 12/M13, 13/M14}{
+      \node[font=\tiny\sffamily, mscRed!80] at (\x+0.5, 0) {\m};
+    }
+    % {rótulo da atividade}{início}{fim}{linha}
+    \foreach \lbl/\s/\e/\r in {
+      {Disciplinas}/0/5/9,
+      {Rev. bibliogr.}/0/4/8,
+      {Def. metodologia}/1/4/7,
+      {Implementação}/2/5/6,
+      {Experimentos}/3/7/5,
+      {Análise E1--E3}/4/7/4,
+      {Análise E4--E6}/5/8/3,
+      {Redação}/6/10/2,
+      {Dissertação}/9/12/1,
+      {Defesa}/13/14/0}{
+      \fill[mscRed!70, rounded corners=1pt]
+        (\s, \r+0.18) rectangle (\e, \r+0.82);
+      \node[left, font=\tiny\sffamily, mscRed!80!black, minimum width=2.5cm, align=right]
+        at (-0.1, \r+0.5) {\lbl};
+    }
+    \foreach \x in {4, 6, 8, 9}
+      \draw[mscRed!30, dashed, thin] (\x, 0.1) -- (\x, 9.9);
+  \end{tikzpicture}
+  \end{center}
+\end{frame}
+
+% ============================================================ 12  CONTRIBUIÇÕES
+% Layout: 2 colunas — block (técnicas) + block + alertblock (próximos passos)
+\begin{frame}[shrink=15]{Contribuições}
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      \begin{block}{Contribuições Técnicas}
+        \small
+        \begin{itemize}
+          \item Primeira contribuição técnica principal
+          \item Segunda contribuição técnica principal
+          \item Artefato ou framework gerado
+          \item Quantificação de parâmetro relevante
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \begin{block}{Contribuições Metodológicas}
+        \small
+        \begin{itemize}
+          \item Integração de abordagens ou normas
+          \item Protocolo reutilizável gerado
+        \end{itemize}
+      \end{block}
+      \vskip 5pt
+      \begin{alertblock}{Próximos Passos}
+        \small
+        \begin{itemize}
+          \item Fase experimental: Mês--Mês/Ano
+          \item Publicação dos artefatos
+          \item Defesa: Mês/Ano
+        \end{itemize}
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================================================ 13  ENCERRAMENTO
+\thankframe{Obrigado!}{%
+  Paolo Oliveira\\[4pt]
+  Orientador: Prof.\,Dr.\,Nome do Orientador\\[4pt]
+  PPgEA / ECT / UFRN}
+
+\end{document}

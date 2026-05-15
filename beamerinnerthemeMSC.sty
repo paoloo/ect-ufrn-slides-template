@@ -1,0 +1,278 @@
+% beamerinnerthemeMSC.sty - title page, blocks, items, special frames
+% paolo oliveira -- ppgea/ect/ufrn -- 2026
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerinnerthemeMSC}[2026/05/09 MSC Beamer Inner Theme]
+
+\RequirePackage{tikz}
+\usetikzlibrary{positioning}
+\RequirePackage{calc}
+\RequirePackage{setspace}
+\RequirePackage{etoolbox}
+
+% -- Logo path storage (values set by beamerthemeMSC.sty) -----------
+\newcommand{\@msclogopath}{}     % UFRN logo (small slides logo)
+\newcommand{\@msclogoectpath}{}  % ECT logo (title page, thank frame)
+
+% -- Conference author switch -----------------------------------------
+\newif\if@lauliauthor
+\@lauliauthorfalse
+\newcommand{\multiauthor}{\@lauliauthortrue}
+\newcommand{\singleauthor}{\@lauliauthorfalse}
+
+% -- Conference institute list ----------------------------------------
+\newcommand{\@mscconfinstitute}{}
+\newcommand{\confinstitute}[1]{\renewcommand{\@mscconfinstitute}{#1}}
+
+\newif\if@mscfirstinstitute
+\@mscfirstinstitutetrue
+
+\newcommand{\addinstitute}[2]{%
+  \if@mscfirstinstitute
+    \gappto\@mscconfinstitute{{\scriptsize #1}\enspace #2}%
+    \global\@mscfirstinstitutefalse
+  \else
+    \gappto\@mscconfinstitute{\\[-1pt]{\scriptsize #1}\enspace #2}%
+  \fi
+}
+
+\newcommand{\clearinstitutes}{%
+  \gdef\@mscconfinstitute{}%
+  \global\@mscfirstinstitutetrue
+}
+
+% -- Venue metadata ----------------------------------------------------
+\newif\if@mscvenuepresent
+\@mscvenuepresentfalse
+\newcommand{\@mscvenue}{}
+\newcommand{\venue}[1]{%
+  \@mscvenuepresenttrue
+  \renewcommand{\@mscvenue}{#1}%
+}
+\newcommand{\msctitlemeta}{%
+  \if@mscvenuepresent
+    \vskip 2pt%
+    \@mscvenue
+    \ifx\insertdate\@empty\else
+      \enspace{\color{UUdarkgray}$\cdot$}\enspace\insertdate
+    \fi
+  \else
+    \insertdate
+  \fi
+}
+
+% -- Itemize -----------------------------------------------------------
+\setbeamertemplate{itemize item}{%
+  \scriptsize\raise1.5pt\hbox{\color{mscRed}\vrule width 6pt height 6pt}}
+\setbeamertemplate{itemize subitem}{%
+  \scriptsize\raise1.5pt\hbox{\color{mscRedAccent}\vrule width 5pt height 5pt}}
+\setbeamertemplate{itemize subsubitem}{%
+  \scriptsize\raise1.5pt\hbox{\color{UUbrown}\vrule width 4pt height 4pt}}
+
+% -- Enumerate ---------------------------------------------------------
+\setbeamertemplate{enumerate item}{%
+  \tikz[baseline=(num.base)]{
+    \node[fill=mscRed, text=white, font=\footnotesize\bfseries,
+          minimum size=1.4em, inner sep=0pt] (num) {\insertenumlabel};
+  }%
+}
+\setbeamertemplate{enumerate subitem}{%
+  \tikz[baseline=(num.base)]{
+    \node[fill=UUlightgray, text=mscRed, font=\footnotesize\bfseries,
+          minimum size=1.2em, inner sep=0pt] (num) {\insertenumlabel};
+  }%
+}
+
+% -- Blocks ------------------------------------------------------------
+\setbeamertemplate{block begin}{%
+  \vskip 6pt%
+  \begin{beamercolorbox}[ht=2.6ex, dp=1ex,
+      leftskip=0.6em, rightskip=0.6em]{block title}%
+    \usebeamerfont{block title}\insertblocktitle%
+  \end{beamercolorbox}%
+  \nointerlineskip%
+  \begin{beamercolorbox}[dp=1ex,
+      leftskip=0.6em, rightskip=0.6em, vmode]{block body}%
+    \vskip 4pt%
+}
+\setbeamertemplate{block end}{%
+    \vskip 4pt%
+  \end{beamercolorbox}%
+  \vskip 4pt%
+}
+\setbeamertemplate{block alerted begin}{%
+  \vskip 6pt%
+  \begin{beamercolorbox}[ht=2.6ex, dp=1ex,
+      leftskip=0.6em, rightskip=0.6em]{block title alerted}%
+    \usebeamerfont{block title}\insertblocktitle%
+  \end{beamercolorbox}%
+  \nointerlineskip%
+  \begin{beamercolorbox}[dp=1ex,
+      leftskip=0.6em, rightskip=0.6em, vmode]{block body alerted}%
+    \vskip 4pt%
+}
+\setbeamertemplate{block alerted end}{%
+    \vskip 4pt%
+  \end{beamercolorbox}%
+  \vskip 4pt%
+}
+\setbeamertemplate{block example begin}{%
+  \vskip 6pt%
+  \begin{beamercolorbox}[ht=2.6ex, dp=1ex,
+      leftskip=0.6em, rightskip=0.6em]{block title example}%
+    \usebeamerfont{block title}\insertblocktitle%
+  \end{beamercolorbox}%
+  \nointerlineskip%
+  \begin{beamercolorbox}[dp=1ex,
+      leftskip=0.6em, rightskip=0.6em, vmode]{block body example}%
+    \vskip 4pt%
+}
+\setbeamertemplate{block example end}{%
+    \vskip 4pt%
+  \end{beamercolorbox}%
+  \vskip 4pt%
+}
+
+% =====================================================================
+%  TITLE PAGE
+% =====================================================================
+\setbeamertemplate{title page}{%
+  \begin{tikzpicture}[remember picture, overlay]
+    % -- mscRed accent bar on left edge (8 mm wide) --
+    \fill[mscRed]
+      (current page.north west) rectangle
+      ([xshift=8mm]current page.south west);
+    % -- Soft gradient spreading from the bar --
+    \shade[left color=mscRed, right color=mscRed!0!white, opacity=0.18]
+      ([xshift=8mm]current page.north west) rectangle
+      ([xshift=0.38\paperwidth]current page.south west);
+    % -- Subtle radiating lines from the top-left logo area --
+    \coordinate (raycentre) at ([xshift=1.5cm, yshift=-1.3cm]current page.north west);
+    \foreach \a in {-25,-17,-9,-1,7,15,23,31,39,47,55,63,71,79,87} {
+      \draw[mscRed, opacity=0.12, line width=0.7pt]
+        (raycentre) -- ++(\a:16cm);
+    }
+    % -- ECT + UFRN logos side by side, top-left (on white area) --
+    \node[anchor=north west, inner sep=0pt]
+      at ([xshift=1.0cm, yshift=-0.45cm]current page.north west)
+      {\includegraphics[height=1.6cm]{\@msclogoectpath}%
+       \hspace{0.35cm}%
+       \includegraphics[height=1.6cm]{\@msclogopath}};
+  \end{tikzpicture}%
+  %
+  \vskip 2.8cm%
+  \begin{beamercolorbox}[leftskip=1.5cm, rightskip=1cm]{title}
+    \usebeamerfont{title}\inserttitle\par%
+    \ifx\insertsubtitle\@empty\else
+      \vskip 6pt%
+      \usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\insertsubtitle\par%
+    \fi
+  \end{beamercolorbox}
+  \vskip 8pt%
+  % Red rule replacing the UU yellow rule
+  {\color{mscRed}\hspace{1.5cm}\rule{3cm}{1.5pt}}%
+  \vskip 12pt%
+  %
+  \if@lauliauthor
+    % --- Conference multi-author layout ---
+    \begin{beamercolorbox}[leftskip=1.5cm, rightskip=1cm]{author}
+      \usebeamerfont{author}%
+      \def\and{\unskip,\enspace}%
+      \def\inst##1{\textsuperscript{\footnotesize ##1}}%
+      \insertauthor%
+    \end{beamercolorbox}
+    \vskip 5pt%
+    \begin{beamercolorbox}[leftskip=1.5cm, rightskip=1cm]{institute}
+      \usebeamerfont{institute}\footnotesize%
+      \begin{tabular}[t]{@{}l@{}}
+        \@mscconfinstitute
+      \end{tabular}%
+    \end{beamercolorbox}
+    \vskip 3pt%
+    \begin{beamercolorbox}[leftskip=1.5cm, rightskip=1cm]{date}
+      \usebeamerfont{date}\msctitlemeta%
+    \end{beamercolorbox}
+  \else
+    % --- Classic single-author layout ---
+    \begin{beamercolorbox}[leftskip=1.5cm, rightskip=1cm]{author}
+      \usebeamerfont{author}\insertauthor%
+    \end{beamercolorbox}
+    \vskip 4pt%
+    \begin{beamercolorbox}[leftskip=1.5cm, rightskip=1cm]{institute}
+      \usebeamerfont{institute}\insertinstitute%
+    \end{beamercolorbox}
+    \vskip 4pt%
+    \begin{beamercolorbox}[leftskip=1.5cm, rightskip=1cm]{date}
+      \usebeamerfont{date}\msctitlemeta%
+    \end{beamercolorbox}
+  \fi
+}
+
+% =====================================================================
+%  SECTION PAGE  (automatic at \section{} unless nosectionpage option)
+% =====================================================================
+\if@MSCnosection\else
+\AtBeginSection[]{%
+  \begingroup
+  \setbeamercolor{background canvas}{bg=mscRed}
+  \begin{frame}[plain]
+    \vfill
+    \hspace{0.08\paperwidth}%
+    {\color{white}\rule{4cm}{2pt}}\\[8pt]%
+    \hspace{0.08\paperwidth}%
+    {\color{white}\LARGE\rmfamily\bfseries\insertsection}%
+    \vfill
+  \end{frame}
+  \endgroup
+}
+\fi
+
+% =====================================================================
+%  STANDOUT FRAME
+% =====================================================================
+\newcommand{\standoutframe}[1]{%
+  \begingroup
+  \setbeamercolor{background canvas}{bg=mscRed}
+  \begin{frame}[plain]
+    \vfill
+    \begin{center}
+      {\color{white}\rule{3cm}{1.5pt}}\\[14pt]
+      {\color{white}\LARGE\rmfamily\bfseries #1\par}%
+      \vskip 14pt%
+      {\color{white}\rule{3cm}{1.5pt}}%
+    \end{center}
+    \vfill
+  \end{frame}
+  \endgroup
+}
+
+% =====================================================================
+%  MANUAL SECTION PAGE
+% =====================================================================
+\newcommand{\sectionframe}[1]{%
+  \begingroup
+  \setbeamercolor{background canvas}{bg=mscRed}
+  \begin{frame}[plain]
+    \vfill
+    \hspace{0.08\paperwidth}%
+    {\color{white}\rule{4cm}{2pt}}\\[8pt]%
+    \hspace{0.08\paperwidth}%
+    {\color{white}\LARGE\rmfamily\bfseries #1}%
+    \vfill
+  \end{frame}
+  \endgroup
+}
+
+% -- Table of contents styling ----------------------------------------
+\setbeamertemplate{section in toc}{%
+  \tikz[baseline=(num.base)]{
+    \node[fill=mscRed, text=white, font=\footnotesize\bfseries,
+          minimum size=1.4em, inner sep=0pt] (num) {\inserttocsectionnumber};
+  }\hspace{0.5em}\inserttocsection\par
+}
+\setbeamertemplate{subsection in toc}{%
+  \hspace{2em}{\color{mscRedAccent}\rule{4pt}{4pt}}\hspace{0.5em}%
+  {\small\inserttocsubsection}\par
+}
+
+\endinput
